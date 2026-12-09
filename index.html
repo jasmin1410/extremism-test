@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест: противодействие экстремизму</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    min-height: 100vh; color: #e8eef2; padding: 20px;
+  }
+  .container { max-width: 860px; margin: 0 auto; }
+  .card {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 30px; margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  h1 { font-size: 1.55rem; margin-bottom: 10px; color: #ffd166; }
+  h2 { font-size: 1.15rem; margin-bottom: 16px; color: #7fd1ff; }
+  .intro {
+    background: rgba(255,209,102,0.1); border-left: 4px solid #ffd166;
+    padding: 16px; border-radius: 8px; margin-bottom: 24px;
+    font-size: .98rem; line-height: 1.55; color: #f0e6d2;
+  }
+  .form-group { margin-bottom: 16px; }
+  label { display: block; font-size: .9rem; color: #9fb3c0; margin-bottom: 6px; }
+  input[type="text"] {
+    width: 100%; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.07); color: #fff; font-size: 1rem;
+    outline: none; transition: border .2s;
+  }
+  input:focus { border-color: #00c6ff; }
+  .btn {
+    background: linear-gradient(90deg,#00c6ff,#0072ff);
+    color: #fff; border: none; padding: 14px 30px;
+    border-radius: 10px; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: transform .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  .btn.secondary { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); }
+  .btn.green { background: linear-gradient(90deg,#28c878,#1a9e5c); }
+
+  .progress-wrap { background: rgba(255,255,255,0.1); border-radius: 10px; height: 10px; margin-bottom: 6px; overflow: hidden; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg,#00c6ff,#0072ff); width: 0%; transition: width .3s; }
+  .progress-text { font-size: .85rem; color: #9fb3c0; margin-bottom: 20px; }
+
+  .question-text { font-size: 1.12rem; font-weight: 600; margin-bottom: 18px; line-height: 1.45; }
+
+  .option {
+    display: block; width: 100%; text-align: left;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #e8eef2; padding: 14px 18px; border-radius: 10px;
+    margin-bottom: 10px; cursor: pointer; font-size: 1rem;
+    transition: all .2s; line-height: 1.4;
+  }
+  .option:hover:not(:disabled) { background: rgba(0,198,255,0.15); border-color: #00c6ff; }
+  .option:disabled { cursor: default; }
+  .option.correct { background: rgba(40,200,120,0.25); border-color: #28c878; }
+  .option.wrong { background: rgba(240,80,80,0.25); border-color: #f05050; }
+
+  .feedback { margin-top: 14px; padding: 14px; border-radius: 10px; font-size: .95rem; line-height: 1.55; }
+  .feedback.ok { background: rgba(40,200,120,0.15); border-left: 4px solid #28c878; }
+  .feedback.bad { background: rgba(240,80,80,0.15); border-left: 4px solid #f05050; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 14px; margin: 20px 0; }
+  .stat-box { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 18px; text-align: center; }
+  .stat-value { font-size: 1.8rem; font-weight: 700; color: #00c6ff; }
+  .stat-label { font-size: .82rem; color: #9fb3c0; margin-top: 4px; }
+
+  .grade { font-size: 1.3rem; font-weight: 700; text-align: center; padding: 18px; border-radius: 12px; margin: 16px 0; }
+  .grade.excellent { background: rgba(40,200,120,0.2); color: #28c878; }
+  .grade.good { background: rgba(255,200,0,0.2); color: #ffc800; }
+  .grade.bad { background: rgba(240,80,80,0.2); color: #f05050; }
+
+  .review-item { background: rgba(255,255,255,0.04); border-radius: 10px; padding: 14px; margin-bottom: 10px; border-left: 4px solid #999; }
+  .review-item.ok { border-left-color: #28c878; }
+  .review-item.bad { border-left-color: #f05050; }
+  .review-q { font-weight: 600; margin-bottom: 6px; line-height: 1.4; }
+  .review-a { font-size: .9rem; color: #b8c8d4; margin-bottom: 3px; }
+  .review-a.correct { color: #6ee7a8; }
+  .review-a.wrong { color: #ff8f8f; }
+  .explain { font-size: .88rem; color: #9fb3c0; margin-top: 6px; font-style: italic; line-height: 1.45; }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ТИТУЛЬНАЯ СТРАНИЦА -->
+  <div id="startScreen" class="card">
+    <h1>Тест по противодействию экстремизму</h1>
+    <div class="intro">
+      Участие в экстремистской деятельности либо ее финансирование может повлечь как административную, так и уголовную ответственность. Проверьте свои знания о том, что считается экстремизмом и кто может быть привлечен к ответственности за это.
+    </div>
+
+    <h2>Данные тестируемого</h2>
+    <div class="form-group">
+      <label>ФИО *</label>
+      <input type="text" id="fio" placeholder="Иванов Иван Иванович">
+    </div>
+    <div class="form-group">
+      <label>Организация / подразделение *</label>
+      <input type="text" id="org" placeholder="Название организации">
+    </div>
+    <div class="form-group">
+      <label>Должность</label>
+      <input type="text" id="position" placeholder="Должность (необязательно)">
+    </div>
+
+    <div style="font-size:.85rem;color:#9fb3c0;margin-bottom:16px;">
+      Из банка в 26 вопросов случайно выбираются 20. Порядок вопросов и вариантов перемешивается при каждом запуске.
+    </div>
+    <button class="btn" onclick="startTest()">Начать тест</button>
+  </div>
+
+  <!-- ЭКРАН ВОПРОСА -->
+  <div id="quizScreen" class="card hidden">
+    <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+    <div id="progressText" class="progress-text"></div>
+    <div id="questionText" class="question-text"></div>
+    <div id="options"></div>
+    <div id="feedback" class="feedback hidden"></div>
+    <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+      <button id="nextBtn" class="btn hidden" onclick="nextQuestion()">Далее →</button>
+    </div>
+  </div>
+
+  <!-- ЭКРАН РЕЗУЛЬТАТОВ -->
+  <div id="resultScreen" class="card hidden">
+    <h2>📊 Результаты теста</h2>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-value" id="rCorrect">0</div><div class="stat-label">Правильных</div></div>
+      <div class="stat-box"><div class="stat-value" id="rWrong">0</div><div class="stat-label">Неправильных</div></div>
+      <div class="stat-box"><div class="stat-value" id="rPercent">0%</div><div class="stat-label">Процент</div></div>
+      <div class="stat-box"><div class="stat-value" id="rTime">0с</div><div class="stat-label">Время</div></div>
+    </div>
+    <div id="gradeBox" class="grade"></div>
+
+    <h2>Разбор ответов</h2>
+    <div id="reviewList"></div>
+
+    <div style="margin-top:22px; display:flex; gap:12px; flex-wrap:wrap;">
+      <button class="btn green" onclick="exportToExcel()">📥 Скачать результат в Excel</button>
+      <button class="btn" onclick="startTest()">Пройти ещё раз</button>
+      <button class="btn secondary" onclick="showHistory()">История попыток</button>
+    </div>
+    <div id="historyBox" class="hidden" style="margin-top:20px;"></div>
+  </div>
+
+</div>
+
+<script>
+/* ============================================================
+   НАСТРОЙКИ SUPABASE
+   ============================================================ */
+const SUPABASE_URL = 'https://sqctqfahnksgppeoummr.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_6N1MKDrw7XifVg4tzFrtpw__3FhiNdV';
+
+/* ============================================================
+   БАНК ВОПРОСОВ (26 шт.)
+   ============================================================ */
+const QUESTION_BANK = [
+  { q: "Закончите предложение: «Экстремизм — это деятельность, которая имеет целью посягательство на…»",
+    options: ["Суверенитет", "Общественную безопасность", "Основы конституционного строя", "Все вышеназванные варианты верны"],
+    correct: 3,
+    explain: "Экстремизм — это деятельность, которая имеет целью посягательство на суверенитет, основы конституционного строя, общественную безопасность (абз. 1 ч. 1 ст. 1 Закона N 203-З)." },
+
+  { q: "Выберите верное утверждение:",
+    options: ["Экстремизм — это деятельность по планированию посягательств на независимость Беларуси", "Экстремизм — это деятельность по распространению информации о совершении посягательств на суверенитет Беларуси", "Экстремизм — это деятельность по противодействию организации посягательств на общественную безопасность Беларуси"],
+    correct: 0,
+    explain: "Экстремизм — это деятельность по планированию посягательств на независимость Беларуси (абз. 1 ч. 1 ст. 1 Закона N 203-З)." },
+
+  { q: "Кто может быть субъектом экстремистской деятельности?",
+    options: ["Лица без гражданства", "Религиозные организации", "ИП", "Все вышеназванные варианты верны", "Все вышеназванные варианты неверны"],
+    correct: 3,
+    explain: "Субъектами экстремизма могут быть лица без гражданства, религиозные организации, ИП (абз. 1 ч. 1 ст. 1 Закона N 203-З)." },
+
+  { q: "Каким путем может осуществляться экстремистская деятельность?",
+    options: ["Оскорбление представителя власти, не связанное с исполнением им служебных обязанностей", "Хранение экстремистских материалов без цели распространения", "Реабилитация нацизма"],
+    correct: 2,
+    explain: "Экстремистская деятельность может осуществляться путем реабилитации нацизма (абз. 15 ч. 1 ст. 1 Закона N 203-З)." },
+
+  { q: "Что происходит с имуществом организации, зарегистрированной на территории Беларуси, после ее признания экстремистской?",
+    options: ["Оно передается собственнику", "Оно конфискуется", "Оно арестовывается", "Решение принимается уполномоченным органом в каждом случае индивидуально"],
+    correct: 1,
+    explain: "В случае признания организации, зарегистрированной на территории Беларуси, экстремистской, принадлежащее ей имущество конфискуется (ч. 3 ст. 12 Закона N 203-З)." },
+
+  { q: "Какими полномочиями обладают сотрудники ОВД при выявлении информационной продукции, содержащей призывы к экстремистской деятельности?",
+    options: ["Арест такой продукции", "Уничтожение такой продукции", "Ограничение права пользования такой продукцией до решения суда"],
+    correct: 0,
+    explain: "На информационную продукцию, содержащую призывы к экстремистской деятельности, сотрудниками ОВД налагается арест (ч. 2 ст. 19 Закона N 203-З)." },
+
+  { q: "За какие действия в отношении информационной продукции, содержащей призывы к экстремистской деятельности, лицо может быть привлечено к административной ответственности?",
+    options: ["Распространение такой продукции", "Изготовление с целью распространения такой продукции", "Хранение с целью распространения такой продукции", "Перевозка с целью распространения такой продукции", "Все вышеназванные варианты верны"],
+    correct: 4,
+    explain: "Лицо может быть привлечено к административной ответственности за распространение информационной продукции, содержащей призывы к экстремистской деятельности, а также за изготовление, хранение либо перевозку с целью распространения такой продукции (ст. 19.11 КоАП)." },
+
+  { q: "Какая ответственность предусмотрена за финансирование террористической деятельности?",
+    options: ["Только административная", "Только уголовная", "Административная и уголовная"],
+    correct: 2,
+    explain: "Финансирование террористической деятельности может повлечь как административную, так и уголовную ответственность (ст. 19.13 КоАП, ст. 290-1 УК)." },
+
+  { q: "Закончите предложение: «Совершение любого преступления по мотивам политической или идеологической вражды…»",
+    options: ["Признается обстоятельством, смягчающим ответственность", "Признается обстоятельством, отягчающим ответственность", "По усмотрению суда может признаваться как смягчающим, так и отягчающим ответственность обстоятельством"],
+    correct: 1,
+    explain: "Совершение любого преступления по мотивам политической или идеологической вражды признается обстоятельством, отягчающим ответственность (п. 9 ч. 1 ст. 64 УК)." },
+
+  { q: "Какой признак часто указывает на манипулятивное вовлечение в радикальную группу?",
+    options: ["Предложение читать разные источники", "Совет обсудить сложную ситуацию с родителями", "Призыв уважать людей разных взглядов", "Убеждение, что только эта группа знает «правду», а все остальные являются врагами"],
+    correct: 3,
+    explain: "Манипулятивное вовлечение часто строится на разделении мира на «своих» и «чужих», изоляции человека и создании образа врага." },
+
+  { q: "Какой источник лучше использовать для проверки сведений о правовых ограничениях?",
+    options: ["Случайный комментарий в социальной сети", "Анонимный канал для ссылок на документы", "Официальный сайт или сайт государственного органа", "Мем с кратким пересказом темы"],
+    correct: 2,
+    explain: "Правовые сведения следует проверять по официальным документам и сайтам государственных органов, так как они содержат точные формулировки." },
+
+  { q: "Почему анонимность в интернете не отменяет ответственности?",
+    options: ["Потому что анонимные сообщения всегда удаляются автоматически", "Потому что в интернете нет правил общения", "Потому что ответственность несут только владельцы сайтов", "Потому что незаконные действия в сети также могут иметь правовые последствия"],
+    correct: 3,
+    explain: "Интернет-пространство не освобождает человека от ответственности: распространение незаконных материалов и призывов может повлечь правовые последствия." },
+
+  { q: "Какая мера помогает снизить риск распространения экстремистских идей в интернете?",
+    options: ["Игнорирование любых новостей и блокировка всех социальных сетей", "Проверка информации перед публикацией", "Использование только анонимных аккаунтов для общения", "Пересылка сообщений друзьям для обсуждения их содержания"],
+    correct: 1,
+    explain: "Проверка информации перед публикацией снижает риск распространения экстремистских идей." },
+
+  { q: "Какое действие повышает риск вовлечения в экстремистскую среду?",
+    options: ["Проверка информации перед публикацией", "Разговор с педагогом о тревожной ситуации", "Публикации, комментарии, реакции и пересылки материалов, оправдывающих ненависть и насилие", "Чтение разных источников и обсуждение сложных ситуаций с родителями"],
+    correct: 2,
+    explain: "Среда, где оправдывают ненависть и насилие, может постепенно менять взгляды человека и снижать критическое отношение к опасным призывам." },
+
+  { q: "Что называют цифровым следом?",
+    options: ["Пароль от личной страницы", "Название любой социальной среды", "Компьютерную программу", "Следы действий в интернете: публикации, комментарии, реакции и пересылки"],
+    correct: 3,
+    explain: "Цифровой след показывает активность человека в сети, поэтому публикации и пересылки требуют ответственности и внимательности." },
+
+  { q: "Что включает профилактика экстремизма в образовательной среде?",
+    options: ["Только проведение разъяснительных бесед о запретах и наказаниях", "Только мониторинг социальных сетей учащихся", "Замалчивание конфликтов между учениками", "Правовое просвещение, уважительное общение, медиаграмотность и мирное разрешение конфликтов"],
+    correct: 3,
+    explain: "Профилактика в образовательной среде объединяет знание закона, развитие уважительного общения, критическое отношение к информации и помощь в решении конфликтов." },
+
+  { q: "Что такое «экстремистские материалы»?",
+    options: ["Любые материалы оппозиционной тематики", "Материалы, признанные экстремистскими; их изготовление, распространение и хранение с целью распространения", "Материалы, запрещённые только для несовершеннолетних", "Материалы, распространяемые только за пределами Беларуси"],
+    correct: 1,
+    explain: "Экстремистскими признаются материалы (информационная продукция, символика, атрибутика), предназначенные для публичного распространения и пропаганды экстремистской деятельности, на основании решения суда. Их изготовление, распространение, а также хранение с целью распространения влекут административную ответственность (ст. 19.11 КоАП), а в ряде случаев — уголовную (ст. 361 УК)." },
+
+  { q: "Какие действия подпадают под ответственность за «призывы к экстремистской деятельности»?",
+    options: ["Устные высказывания на бытовом уровне, выражающие недовольство действиями властей", "Публичные призывы к экстремизму, а также изготовление, распространение или хранение с целью распространения соответствующих материалов", "Участие в деятельности зарегистрированных общественных объединений, чьи цели не совпадают с государственной политикой", "Распространение информации о деятельности государственных органов без официального разрешения"],
+    correct: 1,
+    explain: "Ответственность за публичные призывы к экстремистской деятельности, а также за изготовление, распространение или хранение с целью распространения таких материалов (в том числе в сети Интернет) предусмотрена ст. 361 УК Республики Беларусь." },
+
+  { q: "Что понимается под «содействием экстремистской деятельности»?",
+    options: ["Непосредственное участие в экстремистском формировании", "Предоставление финансовой или материально-технической помощи формированию, без прямого участия в его деяниях", "Хранение материалов экстремистского содержания в личных архивах или на устройствах без цели их дальнейшего распространения", "Информирование правоохранительных органов о готовящихся акциях экстремистских групп с целью предотвращения беспорядков"],
+    correct: 1,
+    explain: "Под «содействием экстремистской деятельности» понимается умышленное предоставление помощи (финансовой, материально-технической, организационной, информационной) без непосредственного участия в деятельности формирования (ст. 361-4 УК)." },
+
+  { q: "Какой ключевой критерий лежит в основе определения «экстремизм» в белорусском законодательстве?",
+    options: ["Наличие радикальной идеологии у лица", "Противоправные деяния, совершаемые в целях насильственного изменения конституционного строя, захвата/удержания власти, изменения территориальной целостности, разжигания вражды", "Критика действий государственных органов", "Участие в несанкционированных массовых мероприятиях"],
+    correct: 1,
+    explain: "Ключевой критерий — противоправные деяния, совершаемые в целях насильственного изменения конституционного строя, захвата/удержания власти, изменения территориальной целостности, разжигания вражды." },
+
+  { q: "Что из перечисленного характеризует «деструктивные субкультуры»?",
+    options: ["Формирование закрытых сообществ на основе общих интересов к музыке и искусству", "Пропаганда асоциального образа жизни, использование специфического сленга и символики", "Активное участие в волонтерских движениях и социальных проектах", "Стремление к обособлению от общества без демонстрации агрессии или нарушения закона"],
+    correct: 1,
+    explain: "Деструктивные субкультуры характеризуются пропагандой асоциального образа жизни, использованием специфического сленга и символики." },
+
+  { q: "Какая опасность, по мнению Мининформации, исходит от игры Roblox?",
+    options: ["Чрезмерная вовлеченность в игровой процесс приводит к снижению физической активности", "Дети общаются со взрослыми, которые выдают себя за сверстников, что ведет к манипуляциям и вовлечению в опасные схемы", "Отсутствие возрастных ограничений и контроля со стороны родителей", "Высокие финансовые затраты на внутриигровые покупки, ведущие к долгам"],
+    correct: 1,
+    explain: "По мнению Мининформации, в Roblox дети общаются со взрослыми, которые выдают себя за сверстников, что ведет к манипуляциям и вовлечению в опасные схемы." },
+
+  { q: "Что означает числовой код «88» в контексте экстремистской символики?",
+    options: ["Количество запрещенных книг", "Числовой код фразы «Heil Hitler»", "Год основания организации", "Номер статьи Уголовного кодекса"],
+    correct: 1,
+    explain: "Числовой код «88» означает фразу «Heil Hitler» (8 = H, 88 = HH)." },
+
+  { q: "Через какой популярный Telegram-бот, по данным СК РФ, украинские спецслужбы вербуют подростков для диверсий?",
+    options: ["«Знакомства»", "«Дайвичник» (или «Leo»)", "«Чат-рулетка»", "«Аноним»"],
+    correct: 1,
+    explain: "По данным СК РФ, вербовка подростков для диверсий ведётся через Telegram-бот «Дайвичник» (или «Leo»)." },
+
+  { q: "Что объединяет все перечисленные ниже Instagram-аккаунты: «Наша Ніва», «Зеркало | Новости», «Факультет Экстремизма ГрГУ», «Честные люди», «Медиапроект Маланка», «Беларусь Live»?",
+    options: ["Они являются официальными СМИ Республики Беларусь", "Это коммерческие организации, рекламирующие товары для молодежи", "Они признаны экстремистскими материалами (их деятельность запрещена на территории РБ)", "Это волонтерские движения, помогающие в учебе студентам ГрГУ"],
+    correct: 2,
+    explain: "Все перечисленные Instagram-аккаунты признаны экстремистскими материалами, их деятельность запрещена на территории Республики Беларусь." },
+
+  { q: "Какая правовая характеристика объединяет интернет-ресурсы «hrodna1127», «hrodna.mylove», «Hrodna.life», «БелНовости», «ГРОДНО СУЩНОСТЬ», «AutoGrodno.by» и «s13.ru»?",
+    options: ["Все они зарегистрированы как средства массовой информации", "Все они специализируются на криминальной хронике", "Все они являются официальными аккаунтами городских служб", "Все они признаны экстремистскими материалами"],
+    correct: 3,
+    explain: "Все перечисленные интернет-ресурсы признаны экстремистскими материалами." }
+];
+
+/* ============================================================
+   ЛОГИКА ТЕСТА
+   ============================================================ */
+const QUESTIONS_PER_TEST = 20;
+let currentQuestions = [];
+let currentIndex = 0;
+let userAnswers = [];
+let startTime = 0;
+let userData = {};
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function startTest() {
+  const fio = document.getElementById('fio').value.trim();
+  const org = document.getElementById('org').value.trim();
+  const position = document.getElementById('position').value.trim();
+
+  if (!fio || !org) {
+    alert('Пожалуйста, заполните обязательные поля: ФИО и Организация.');
+    return;
+  }
+
+  userData = { fio, org, position };
+
+  currentQuestions = shuffle(QUESTION_BANK)
+    .slice(0, QUESTIONS_PER_TEST)
+    .map(q => {
+      const correctText = q.options[q.correct];
+      const shuffledOptions = shuffle(q.options);
+      return {
+        q: q.q,
+        options: shuffledOptions,
+        correct: shuffledOptions.indexOf(correctText),
+        explain: q.explain
+      };
+    });
+
+  currentIndex = 0;
+  userAnswers = [];
+  startTime = Date.now();
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = currentQuestions[currentIndex];
+  const total = currentQuestions.length;
+
+  document.getElementById('progressBar').style.width = `${(currentIndex / total) * 100}%`;
+  document.getElementById('progressText').textContent =
+    `Вопрос ${currentIndex + 1} из ${total}`;
+  document.getElementById('questionText').textContent = q.q;
+
+  const optionsDiv = document.getElementById('options');
+  optionsDiv.innerHTML = '';
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = opt;
+    btn.onclick = () => answer(i);
+    optionsDiv.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback hidden';
+  fb.textContent = '';
+  document.getElementById('nextBtn').classList.add('hidden');
+}
+
+function answer(selected) {
+  const q = currentQuestions[currentIndex];
+  const isCorrect = selected === q.correct;
+
+  userAnswers.push({
+    question: q.q,
+    selected: q.options[selected],
+    correct: q.options[q.correct],
+    isCorrect,
+    explain: q.explain
+  });
+
+  const buttons = document.querySelectorAll('#options .option');
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.correct) b.classList.add('correct');
+    else if (i === selected) b.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('feedback');
+  fb.className = `feedback ${isCorrect ? 'ok' : 'bad'}`;
+  fb.innerHTML = (isCorrect ? '✅ <strong>Правильно!</strong> ' : '❌ <strong>Неправильно.</strong> ') + escapeHtml(q.explain);
+
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.classList.remove('hidden');
+  nextBtn.textContent = currentIndex === currentQuestions.length - 1 ? 'Показать результат' : 'Далее →';
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= currentQuestions.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  const total = currentQuestions.length;
+  const correct = userAnswers.filter(a => a.isCorrect).length;
+  const wrong = total - correct;
+  const percent = Math.round((correct / total) * 100);
+  const elapsed = Math.round((Date.now() - startTime) / 1000);
+
+  document.getElementById('rCorrect').textContent = correct;
+  document.getElementById('rWrong').textContent = wrong;
+  document.getElementById('rPercent').textContent = percent + '%';
+  document.getElementById('rTime').textContent = elapsed + 'с';
+
+  const gradeBox = document.getElementById('gradeBox');
+  let gradeText, gradeClass;
+  if (percent >= 90) { gradeText = '🏆 Отлично!'; gradeClass = 'excellent'; }
+  else if (percent >= 70) { gradeText = '👍 Хорошо'; gradeClass = 'good'; }
+  else { gradeText = '⚠️ Требуется повторение материала'; gradeClass = 'bad'; }
+  gradeBox.className = 'grade ' + gradeClass;
+  gradeBox.textContent = gradeText + ` (${percent}%)`;
+
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = '';
+  userAnswers.forEach((a, i) => {
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (a.isCorrect ? 'ok' : 'bad');
+    div.innerHTML = `
+      <div class="review-q">${i + 1}. ${escapeHtml(a.question)}</div>
+      <div class="review-a ${a.isCorrect ? 'correct' : 'wrong'}">Ваш ответ: ${escapeHtml(a.selected)}</div>
+      ${!a.isCorrect ? `<div class="review-a correct">Правильный ответ: ${escapeHtml(a.correct)}</div>` : ''}
+      <div class="explain">${escapeHtml(a.explain)}</div>
+    `;
+    reviewList.appendChild(div);
+  });
+
+  saveToHistory({ correct, wrong, percent, elapsed });
+  sendToSupabase({ correct, wrong, percent, elapsed });
+}
+
+function saveToHistory(result) {
+  try {
+    const history = JSON.parse(localStorage.getItem('extremism_test_history') || '[]');
+    history.push({
+      ...userData,
+      ...result,
+      date: new Date().toISOString()
+    });
+    localStorage.setItem('extremism_test_history', JSON.stringify(history));
+  } catch (e) { console.warn('Не удалось сохранить историю', e); }
+}
+
+function showHistory() {
+  const box = document.getElementById('historyBox');
+  if (!box.classList.contains('hidden')) {
+    box.classList.add('hidden');
+    return;
+  }
+  let history = [];
+  try {
+    history = JSON.parse(localStorage.getItem('extremism_test_history') || '[]');
+  } catch (e) { history = []; }
+
+  if (history.length === 0) {
+    box.innerHTML = '<p style="color:#9fb3c0;">История попыток пуста.</p>';
+  } else {
+    box.innerHTML = '<h2>История попыток</h2>' + history.slice().reverse().map(h => `
+      <div class="review-item ${h.percent >= 70 ? 'ok' : 'bad'}">
+        <div class="review-q">${h.correct}/${h.correct + h.wrong} (${h.percent}%)</div>
+        <div class="review-a">${new Date(h.date).toLocaleString('ru-RU')} • ${h.elapsed}с</div>
+      </div>
+    `).join('');
+  }
+  box.classList.remove('hidden');
+}
+
+/* ============================================================
+   ОТПРАВКА В SUPABASE
+   ============================================================ */
+async function sendToSupabase(result) {
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/test_results`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({
+        fio: userData.fio,
+        org: userData.org,
+        position: userData.position || '',
+        correct: result.correct,
+        wrong: result.wrong,
+        percent: result.percent,
+        elapsed: result.elapsed
+      })
+    });
+    if (!response.ok) {
+      const errText = await response.text();
+      console.warn('Ошибка Supabase:', response.status, errText);
+    } else {
+      console.log('Результат отправлен в Supabase');
+    }
+  } catch (e) {
+    console.warn('Сетевая ошибка Supabase:', e);
+  }
+}
+
+/* ============================================================
+   ЭКСПОРТ В EXCEL (.xls через HTML-таблицу)
+   ============================================================ */
+function exportToExcel() {
+  const total = currentQuestions.length;
+  const correct = userAnswers.filter(a => a.isCorrect).length;
+  const wrong = total - correct;
+  const percent = Math.round((correct / total) * 100);
+  const elapsed = Math.round((Date.now() - startTime) / 1000);
+
+  const esc = s => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  let html = `
+  <html><head><meta charset="UTF-8"></head><body>
+  <table border="1" cellpadding="6" cellspacing="0" style="font-family:Arial;font-size:12px;">
+    <tr><td colspan="4" style="background:#0f3460;color:#fff;font-size:16px;font-weight:bold;">Результаты теста по противодействию экстремизму</td></tr>
+    <tr><td style="background:#e8eef2;font-weight:bold;">ФИО</td><td colspan="3">${esc(userData.fio)}</td></tr>
+    <tr><td style="background:#e8eef2;font-weight:bold;">Организация</td><td colspan="3">${esc(userData.org)}</td></tr>
+    <tr><td style="background:#e8eef2;font-weight:bold;">Должность</td><td colspan="3">${esc(userData.position || '—')}</td></tr>
+    <tr><td style="background:#e8eef2;font-weight:bold;">Дата</td><td colspan="3">${esc(new Date().toLocaleString('ru-RU'))}</td></tr>
+    <tr><td style="background:#e8eef2;font-weight:bold;">Время прохождения</td><td colspan="3">${elapsed} сек.</td></tr>
+    <tr><td style="background:#e8eef2;font-weight:bold;">Правильных</td><td>${correct}</td>
+        <td style="background:#e8eef2;font-weight:bold;">Неправильных</td><td>${wrong}</td></tr>
+    <tr><td style="background:#e8eef2;font-weight:bold;">Процент</td><td>${percent}%</td>
+        <td style="background:#e8eef2;font-weight:bold;">Оценка</td><td>${percent >= 90 ? 'Отлично' : percent >= 70 ? 'Хорошо' : 'Требуется повторение'}</td></tr>
+    <tr><td colspan="4"></td></tr>
+    <tr style="background:#00c6ff;color:#fff;font-weight:bold;">
+      <td>№</td><td>Вопрос</td><td>Ответ тестируемого</td><td>Правильный ответ</td>
+    </tr>`;
+
+  userAnswers.forEach((a, i) => {
+    html += `<tr>
+      <td>${i + 1}</td>
+      <td>${esc(a.question)}</td>
+      <td style="color:${a.isCorrect ? '#1a7f37' : '#b00020'}">${esc(a.selected)} ${a.isCorrect ? '✓' : '✗'}</td>
+      <td>${esc(a.correct)}</td>
+    </tr>`;
+  });
+
+  html += `</table></body></html>`;
+
+  const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  const safeName = (userData.fio || 'result').replace(/[^\wа-яА-ЯёЁ\- ]/g, '').trim().replace(/\s+/g, '_');
+  const dateStr = new Date().toISOString().slice(0, 10);
+  link.href = url;
+  link.download = `Тест_Экстремизм_${safeName}_${dateStr}.xls`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
